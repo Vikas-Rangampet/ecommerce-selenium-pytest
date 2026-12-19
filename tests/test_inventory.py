@@ -35,5 +35,4 @@ def test_sort_price_high_to_low(driver):
 
     prices = inventory_page.get_item_prices()
     assert len(prices) > 0
-    prices == sorted(prices, reverse=True)
-    
+    assert prices == sorted(prices, reverse=True)
