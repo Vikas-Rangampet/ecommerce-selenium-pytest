@@ -18,6 +18,17 @@ def pytest_addoption(parser):
 def driver(request):
     headless = request.config.getoption("--headless")
     options = Options()
+    options.add_argument("--incognito")
+    options.add_argument("--disable-features=PasswordLeakDetection")
+    options.add_experimental_option(
+        "prefs",
+        {
+            "credentials_enable_service": False,
+            "profile.password_manager_enabled": False,
+            "profile.password_manager_leak_detection": False,
+        },
+    )
+
     if headless:
         options.add_argument("--headless=new")
         options.add_argument("--window-size=1920,1080")
