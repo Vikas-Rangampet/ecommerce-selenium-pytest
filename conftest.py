@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from pathlib import Path
 import pytest
@@ -19,6 +20,9 @@ def driver(request):
     headless = request.config.getoption("--headless")
     options = Options()
     options.add_argument("--incognito")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--window-size=1920,1080")
     options.add_argument("--disable-features=PasswordLeakDetection")
     options.add_experimental_option(
         "prefs",
@@ -31,12 +35,9 @@ def driver(request):
 
     if headless:
         options.add_argument("--headless=new")
-        options.add_argument("--window-size=1920,1080")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
 
     browser = webdriver.Chrome(options=options)
-    if not headless:
+    if not headless and not os.environ.get("CI"):
         browser.maximize_window()
 
     yield browser

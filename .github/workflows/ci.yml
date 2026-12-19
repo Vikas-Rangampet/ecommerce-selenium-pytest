@@ -24,8 +24,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run regression suite in headless Chrome
-        run: pytest -m regression --headless
+      - name: Run regression suite on virtual display
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" pytest -m regression
 
       - name: Upload HTML test report
         uses: actions/upload-artifact@v4
