@@ -1,11 +1,11 @@
 from selenium.webdriver.common.by import By
+from pages.login_page import LoginPage
 
 
 def test_valid_login(driver):
-    driver.get("https://www.saucedemo.com")
-    driver.find_element(By.ID, "user-name").send_keys("standard_user")
-    driver.find_element(By.ID, "password").send_keys("secret_sauce")
-    driver.find_element(By.ID, "login-button").click()
+    login_page = LoginPage(driver)
+    login_page.open()
+    login_page.login("standard_user", "secret_sauce")
 
     assert "inventory.html" in driver.current_url
     title = driver.find_element(By.CLASS_NAME, "title").text
