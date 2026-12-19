@@ -1,3 +1,5 @@
+from datetime import datetime
+from pathlib import Path
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -26,3 +28,27 @@ def driver(request):
 
     yield browser
     browser.quit()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
+        if driver:
+            screenshots_dir = Path("screenshots")
+            screenshots_dir.mkdir(exist_ok=True)
+
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            safe_name = item.name.replace("[", "_").replace("]", "")
+            file_path = screenshots_dir / f"{safe_name}_{timestamp}.png"
+            driver.save_screenshot(str(file_path))
+
+            pytest_html = item.config.pluginmanager.getplugin("html")
+            if pytest_html:
+                extras = getattr(report, "extras", [])
+                screenshot_b64 = driver.get_screenshot_as_base64()
+                extras.append(pytest_html.extras.png(screenshot_b64))
+                report.extras = extras
