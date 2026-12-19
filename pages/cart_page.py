@@ -1,16 +1,14 @@
 from selenium.webdriver.common.by import By
+from pages.base_page import BasePage
 
 
-class CartPage:
+class CartPage(BasePage):
     CART_ITEM_NAMES = (By.CLASS_NAME, "inventory_item_name")
     CHECKOUT_BTN = (By.ID, "checkout")
 
-    def __init__(self, driver):
-        self.driver = driver
-
     def get_item_names(self):
-        elements = self.driver.find_elements(*self.CART_ITEM_NAMES)
+        elements = self.find_all(self.CART_ITEM_NAMES)
         return [el.text for el in elements]
 
     def click_checkout(self):
-        self.driver.find_element(*self.CHECKOUT_BTN).click()
+        self.click(self.CHECKOUT_BTN)

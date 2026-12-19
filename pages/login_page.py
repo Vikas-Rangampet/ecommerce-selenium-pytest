@@ -1,6 +1,8 @@
 from selenium.webdriver.common.by import By
+from pages.base_page import BasePage
 
-class LoginPage:
+
+class LoginPage(BasePage):
     URL = "https://www.saucedemo.com"
 
     USERNAME_INPUT = (By.ID, "user-name")
@@ -8,15 +10,13 @@ class LoginPage:
     LOGIN_BUTTON = (By.ID, "login-button")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
 
-    def __init__(self, driver):
-        self.driver = driver
-
     def open(self):
-        self.driver.get(self.URL)    
+        self.open_url(self.URL)
 
     def login(self, username, password):
-        self.driver.find_element(*self.USERNAME_INPUT).send_keys(username)
-        self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
-        self.driver.find_element(*self.LOGIN_BUTTON).click()   
+        self.type_text(self.USERNAME_INPUT, username)
+        self.type_text(self.PASSWORD_INPUT, password)
+        self.click(self.LOGIN_BUTTON)
+
     def get_error_message(self):
-        return self.driver.find_element(*self.ERROR_MESSAGE).text     
+        return self.get_text(self.ERROR_MESSAGE)
