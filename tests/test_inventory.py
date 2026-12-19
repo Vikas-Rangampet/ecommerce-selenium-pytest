@@ -1,7 +1,9 @@
+import pytest
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 
 
+@pytest.mark.regression
 def test_sort_price_low_to_high(driver):
     login_page = LoginPage(driver)
     login_page.open()
@@ -15,6 +17,8 @@ def test_sort_price_low_to_high(driver):
     assert prices == sorted(prices)
 
 
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_add_backpack_to_cart(driver):
     login_page = LoginPage(driver)
     login_page.open()
@@ -26,6 +30,7 @@ def test_add_backpack_to_cart(driver):
     assert inventory_page.get_cart_count() == "1"
 
 
+@pytest.mark.regression
 def test_sort_price_high_to_low(driver):
     login_page = LoginPage(driver)
     login_page.open()

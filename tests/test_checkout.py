@@ -1,9 +1,12 @@
+import pytest
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 
 
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_end_to_end_purchase(driver):
     login_page = LoginPage(driver)
     login_page.open()
@@ -25,6 +28,7 @@ def test_end_to_end_purchase(driver):
     assert checkout_page.get_confirmation_message() == "Thank you for your order!"
 
 
+@pytest.mark.regression
 def test_checkout_missing_postal_code(driver):
     login_page = LoginPage(driver)
     login_page.open()
