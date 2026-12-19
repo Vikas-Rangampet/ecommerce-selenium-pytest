@@ -25,6 +25,7 @@ def test_add_backpack_to_cart(driver):
 
     assert inventory_page.get_cart_count() == "1"
 
+
 def test_sort_price_high_to_low(driver):
     login_page = LoginPage(driver)
     login_page.open()
